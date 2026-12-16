@@ -5,6 +5,7 @@ from dearfy.base import Item, ItemKwargs
 from dearfy.exceptions import DearfyNoContentError
 from dearfy.field import field
 from dearfy.functions import get_method_needed
+from dearfy.types import MouseButton
 from dearfy.typing import Size, Tag
 from dearfy.validator import ValidateKwargsAction
 
@@ -18,7 +19,7 @@ class Popup(
 
     def __init__(self,
         parent: Tag,
-        mousebutton: int = dpg.mvMouseButton_Right,
+        mousebutton: MouseButton | int | None = None,
         modal: bool = False,
         tag: Tag | None = None,
         min_size: Size | None = None,
@@ -29,7 +30,7 @@ class Popup(
     ) -> None:
         super().__init__(
             parent=parent,
-            mousebutton=mousebutton,
+            mousebutton=field(mousebutton, default=MouseButton.RIGHT, wrap=int),
             modal=modal,
             tag=field(tag, default=0),
             min_size=field(min_size, default=[100, 100]),
@@ -46,4 +47,3 @@ class Popup(
         with dpg.popup(**kwargs) as tag:
             self.__dearfy_init__()
         self._config['tag'] = tag
-        

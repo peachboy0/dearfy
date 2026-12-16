@@ -1,3 +1,5 @@
+from enum import Enum
+
 from typing_extensions import Any, Callable, ClassVar, Generator, Iterable, Iterator, TypeAlias  # noqa: UP035
 
 from dearfy.action import (
@@ -17,6 +19,14 @@ from dearfy.widgets import *
 
 # ! Types
 
+class AppState(Enum):
+    NONE = 0
+    PREPARING = 1
+    PREINIT = 2
+    INIT = 3
+    POSTINIT = 4
+    RUNNING = 5
+
 ComposeResult: TypeAlias = Iterator[Item]
 ComposeMethod: TypeAlias = Callable[[], Iterator[Item]]
 Composable: TypeAlias = Item | ComposeResult | Generator[Item, Any, Any] | Iterable[Item] | ComposeMethod
@@ -27,7 +37,8 @@ class App(DOMNode):
     """Base class for describing an application."""
 
     _actioner: ClassVar[Actioner]
-
+    _gkwagrs: dict[str, dict[str, Any]]
+    _state: AppState
     _node_children: list[Item]
 
     def __init__(
@@ -115,6 +126,8 @@ class App(DOMNode):
     def __dearfy_init__(self) -> None: ...
     def __dearfy_postinit__(self) -> None: ...
 
+    def is_state_walked(self, state: AppState) -> bool: ...
+
     def before_compose(self) -> None:
         """Called before compose."""
 
@@ -145,6 +158,7 @@ class App(DOMNode):
     
     def bind_font(self, font: Tag | Font) -> None: ...
     def bind_item_font(self, item: Tag | Item, font: Tag | Font) -> None: ...
+    def set_font_scale(self, scale: float) -> None: ...
     def get_active_window(self) -> Window: ...
     def set_large_icon(self, src: FilePath) -> None: ...
     def set_small_icon(self, src: FilePath) -> None: ...

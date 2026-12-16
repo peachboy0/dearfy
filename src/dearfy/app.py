@@ -238,6 +238,9 @@ class App(DOMNode):
         for child in self._node_children:
             child.__dearfy_destroy__()
 
+    def is_state_walked(self, state: AppState) -> bool:
+        return self._state.value >= state.value
+
     def get_item(self, tag: Tag) -> Item:
         for child in self._node_children:
             if hasattr(child, 'tag'):
@@ -334,6 +337,10 @@ class App(DOMNode):
         item_tag = item.tag if isinstance(item, Item) else item
         font_tag = font.tag if isinstance(font, Font) else font
         dpg.bind_item_font(item_tag, font_tag)
+
+    def set_font_scale(self, scale: float) -> None:
+        if self.is_state_walked(AppState.PREINIT):
+            dpg.set_global_font_scale(scale)
 
     def get_active_window(self) -> Window:
         return self.get_item(dpg.get_active_window())
