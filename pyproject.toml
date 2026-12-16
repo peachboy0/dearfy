@@ -12,6 +12,9 @@ dependencies = [
  "rich>=15.0.0",
  "typing-extensions>=4.16.0",
 ]
+license = "MIT"
+license-files = ["LICENSE"]
+
 [[project.authors]]
 name = "Romanin"
 email = "semina054@gmail.com"
@@ -22,9 +25,6 @@ dev = [
  "toml>=0.10.2",
  "uv>=0.12.3",
 ]
-
-[project.license]
-text = "MIT"
 
 [project.optional-dependencies]
 all = [
