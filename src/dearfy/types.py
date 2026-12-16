@@ -24,4 +24,4 @@ class TreeNodeLines(IntEnum):
 class ColorEditAlphaPreview(IntEnum):
     NONE        = dpg.mvColorEdit_AlphaPreviewNone
     HALF        = dpg.mvColorEdit_AlphaPreviewHalf
-    NORMAL      = dpg.mvColorEdit_AlphaPreview
+    ONLY        = dpg.mvColorEdit_AlphaPreview

@@ -2,7 +2,7 @@ from array import array
 from pathlib import Path
 
 try:
-    import numpy as np
+    import numpy as np # type: ignore  # noqa: I001
 except ImportError:
     np = None
 
