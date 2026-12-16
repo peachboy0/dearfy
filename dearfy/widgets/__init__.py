@@ -1,6 +1,6 @@
 import os
 
-from dearfy.widgets.button import Button
+from dearfy.widgets.button import Button, ColorButton
 from dearfy.widgets.checkbox import Checkbox
 from dearfy.widgets.child import ChildWindow
 from dearfy.widgets.combo import Combo
@@ -14,6 +14,7 @@ from dearfy.widgets.menu import Menu, MenuBar, MenuItem
 from dearfy.widgets.popup import Popup
 from dearfy.widgets.radio_button import RadioButton
 from dearfy.widgets.separator import Separator
+from dearfy.widgets.spacer import Spacer
 from dearfy.widgets.tables import Table, TableCell, TableColumn, TableColumnKwargs, TableKwargs, TableRow
 from dearfy.widgets.tabs import Tab, TabBar
 from dearfy.widgets.text import Text
@@ -28,6 +29,7 @@ __all__ = [
     'Button',
     'Checkbox',
     'ChildWindow',
+    'ColorButton',
     'Combo',
     'DatePicker',
     'Group',
@@ -44,6 +46,7 @@ __all__ = [
     'Popup',
     'RadioButton',
     'Separator',
+    'Spacer',
     'Tab',
     'TabBar',
     'Table',

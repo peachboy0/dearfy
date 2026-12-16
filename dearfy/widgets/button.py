@@ -18,7 +18,8 @@ from dearfy.base import (
 )
 from dearfy.field import field
 from dearfy.functions import get_method_needed
-from dearfy.typing import Callback, Position, Tag
+from dearfy.types import ColorEditAlphaPreview
+from dearfy.typing import Callback, Color, Position, Tag
 from dearfy.validator import ValidateKwargsAction
 
 # ! Button Class
@@ -38,7 +39,7 @@ class Button(
     Indentable,
 ):
     REPR_HIDDEN_KWARGS = ('callback', 'drag_callback', 'drop_callback')
-    REFERENCE_METHOD = dpg.add_button
+    REFERENCE_METHOD = dpg.add_color_button
     VALIDATORS_KWARGS = (ValidateKwargsAction, )
 
     def __init__(
@@ -114,4 +115,79 @@ class Button(
     def __dearfy_init__(self) -> None:
         kwargs = get_method_needed(dpg.add_button, **self._config)
         self._config['tag'] = dpg.add_button(**kwargs)
+        super().__dearfy_init__()
+
+# ! Color Button Class
+
+class ColorButton(
+    Item,
+    Widthable,
+    Heightable,
+    Indentable,
+    Callbackable,
+    DragCallbackable,
+    DropCallbackable,
+    Showable,
+    Enableable,
+    Position,
+    FilterKeyable,
+    TrackOffsetable,
+):
+    REPR_HIDDEN_KWARGS = ('default_value', 'callback', 'drag_callback', 'drop_callback')
+    REFERENCE_METHOD = dpg.add_color_button
+    VALIDATORS_KWARGS = (ValidateKwargsAction, )
+
+    def __init__(self,
+        default_value: Color | None = None,
+        *,
+        width: int = 0,
+        height: int = 0,
+        indent: int = -1,
+        parent: Tag | None = None,
+        before: Tag | None = None,
+        payload_type: str = '$$DPG_PAYLOAD',
+        callback: Callback | None = None,
+        drag_callback: Callback | None = None,
+        drop_callback: Callback | None = None,
+        show: bool = True,
+        enabled: bool = True,
+        pos: Position | None = None,
+        filter_key: str = '',
+        tracked: bool = False,
+        track_offset: float = 0.5,
+        no_alpha: bool = False,
+        no_border: bool = False,
+        no_drag_drop: bool = False,
+        alpha_preview: ColorEditAlphaPreview | None = None,
+        no_tooltip: bool = False,
+        **kwargs: Unpack[ItemKwargs]
+    ) -> None:
+        super().__init__(
+            default_value=field(default_value, default=(0, 0, 0, 255)),
+            width=width,
+            height=height,
+            indent=indent,
+            parent=field(parent, 0),
+            before=field(before, 0),
+            payload_type=payload_type,
+            callback=callback,
+            drag_callback=drag_callback,
+            drop_callback=drop_callback,
+            show=show,
+            enabled=enabled,
+            pos=field(pos, default_factory=list),
+            filter_key=filter_key,
+            tracked=tracked,
+            track_offset=track_offset,
+            no_alpha=no_alpha,
+            no_border=no_border,
+            no_drag_drop=no_drag_drop,
+            alpha_preview=field(alpha_preview, default=ColorEditAlphaPreview.NONE, wrap=int, default_wrapped=True),
+            no_tooltip=no_tooltip,
+            **kwargs
+        )
+
+    def __dearfy_init__(self) -> None:
+        kwargs = get_method_needed(dpg.add_color_button, **self._config)
+        self._config['tag'] = dpg.add_color_button(**kwargs)
         super().__dearfy_init__()

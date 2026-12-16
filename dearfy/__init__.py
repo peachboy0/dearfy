@@ -12,7 +12,7 @@ from dearfy.logging import LoguruRichHandler, spetific_format_log
 # ! Metadata
 
 __name__ = 'dearfy'
-__version__ = '0.20.2'
+__version__ = '0.20.3'
 __author__ = 'peachboy0'
 
 # ! Logging

@@ -15,6 +15,13 @@ class MouseButton(IntEnum):
 # ! Tree Node Type
 
 class TreeNodeLines(IntEnum):
-    NONE = dpg.mvTreeLines_None
-    FULL = dpg.mvTreeLines_Full
-    TO_NODES = dpg.mvTreeLines_ToNodes
+    NONE        = dpg.mvTreeLines_None
+    FULL        = dpg.mvTreeLines_Full
+    TO_NODES    = dpg.mvTreeLines_ToNodes
+
+# ! Color Button Types
+
+class ColorEditAlphaPreview(IntEnum):
+    NONE        = dpg.mvColorEdit_AlphaPreviewNone
+    HALF        = dpg.mvColorEdit_AlphaPreviewHalf
+    NORMAL      = dpg.mvColorEdit_AlphaPreview
